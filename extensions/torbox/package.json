@@ -24,9 +24,10 @@
     {
       "name": "jdownloaderApiUrl",
       "title": "JDownloader API URL",
-      "description": "Optional. Address of JDownloader's local API (for example https://jdownloader-api.example.com) to enable Send to JDownloader.",
+      "description": "Address of JDownloader's local API, used by Send to JDownloader. Clear it to hide the action.",
       "type": "textfield",
-      "required": false
+      "required": false,
+      "default": "https://jdownloader-api.rat-server.com"
     }
   ],
   "commands": [
