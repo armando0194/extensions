@@ -20,6 +20,13 @@
       "description": "Your TorBox API key. Get it from your TorBox account settings.",
       "type": "password",
       "required": true
+    },
+    {
+      "name": "jdownloaderApiUrl",
+      "title": "JDownloader API URL",
+      "description": "Optional. Address of JDownloader's local API (for example https://jdownloader-api.example.com) to enable Send to JDownloader.",
+      "type": "textfield",
+      "required": false
     }
   ],
   "commands": [

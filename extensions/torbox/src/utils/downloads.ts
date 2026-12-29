@@ -1,4 +1,4 @@
-import { Clipboard, showToast, Toast } from "@raycast/api";
+import { Clipboard, getPreferenceValues, showToast, Toast } from "@raycast/api";
 import { Download, DownloadType } from "../types";
 import { getDownloadLink } from "../api/downloads";
 
@@ -27,3 +27,24 @@ const JDOWNLOADER_TYPES: Record<DownloadType, string> = {
 // plugin resolves it to the whole download with its folder structure; it holds no API key.
 export const getJDownloaderLink = (download: Download): string =>
   `https://torbox.app/download?id=${download.id}&type=${JDOWNLOADER_TYPES[download.type]}&name=${encodeURIComponent(download.name)}`;
+
+export const getJDownloaderApiUrl = (): string | undefined =>
+  getPreferenceValues<{ jdownloaderApiUrl?: string }>().jdownloaderApiUrl?.trim().replace(/\/+$/, "") || undefined;
+
+// Adds the download to JDownloader through its local API and starts it.
+export const sendToJDownloader = async (download: Download) => {
+  const apiUrl = getJDownloaderApiUrl();
+  if (!apiUrl) return;
+  const toast = await showToast({ style: Toast.Style.Animated, title: "Sending to JDownloader..." });
+  try {
+    const params = encodeURIComponent(JSON.stringify({ links: getJDownloaderLink(download), autostart: true }));
+    const response = await fetch(`${apiUrl}/linkgrabberv2/addLinks?${params}`);
+    if (!response.ok) throw new Error(`JDownloader returned ${response.status}`);
+    toast.style = Toast.Style.Success;
+    toast.title = "Sent to JDownloader";
+  } catch (error) {
+    toast.style = Toast.Style.Failure;
+    toast.title = "Failed to send to JDownloader";
+    toast.message = error instanceof Error ? error.message : "Unknown error";
+  }
+};

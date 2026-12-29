@@ -1,7 +1,7 @@
 import { Action, ActionPanel, Icon, List, useNavigation } from "@raycast/api";
 import { Download } from "../types";
 import { formatBytes } from "../utils/formatters";
-import { copyDownloadLink, getJDownloaderLink } from "../utils/downloads";
+import { copyDownloadLink, getJDownloaderApiUrl, getJDownloaderLink, sendToJDownloader } from "../utils/downloads";
 import { isVideoFile, openInPlayer } from "../utils/video";
 import { RecentDownload } from "../hooks/useRecentDownloads";
 import { VideoPlayers } from "../hooks/useVideoPlayers";
@@ -51,6 +51,9 @@ export const RecentDownloadListItem = ({
                 icon={Icon.Download}
                 content={getJDownloaderLink(download)}
               />
+            )}
+            {isDownloadReady && getJDownloaderApiUrl() && (
+              <Action title="Send to JDownloader" icon={Icon.Upload} onAction={() => sendToJDownloader(download)} />
             )}
           </ActionPanel>
         }
